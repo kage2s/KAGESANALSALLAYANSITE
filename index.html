@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kage</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #000;
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      cursor: url('ak47-cursor-32.png'), auto;
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 72px;
+      letter-spacing: 10px;
+      animation: glitch 2s infinite;
+      position: relative;
+    }
+
+    h1::before,
+    h1::after {
+      content: 'KAGE';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      opacity: 0.8;
+    }
+
+    h1::before { color: red; animation: glitchTop 2s infinite; }
+    h1::after { color: blue; animation: glitchBottom 2s infinite; }
+
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      20% { transform: translate(-2px, 2px); }
+      40% { transform: translate(-2px, -2px); }
+      60% { transform: translate(2px, 2px); }
+      80% { transform: translate(2px, -2px); }
+      100% { transform: translate(0); }
+    }
+
+    @keyframes glitchTop {
+      0% { transform: translate(0); }
+      20% { transform: translate(-4px, -4px); }
+      40% { transform: translate(4px, 4px); }
+      60% { transform: translate(-4px, 4px); }
+      80% { transform: translate(4px, -4px); }
+      100% { transform: translate(0); }
+    }
+
+    @keyframes glitchBottom {
+      0% { transform: translate(0); }
+      20% { transform: translate(4px, 4px); }
+      40% { transform: translate(-4px, -4px); }
+      60% { transform: translate(4px, -4px); }
+      80% { transform: translate(-4px, 4px); }
+      100% { transform: translate(0); }
+    }
+
+    .discord {
+      margin-top: 15px;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      opacity: 0.5;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 0.5; } }
+
+    .side {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 220px;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .left { left: 20px; }
+    .right { right: 20px; transform: translateY(-50%) scaleX(-1); }
+  </style>
+</head>
+<body>
+  <div class="discord-container">
+
+  <!-- ÜST KIZ -->
+  <a href="https://discord.gg/SUNUCU1" target="_blank" class="discord-card">
+    <div class="discord-text">DISCORD</div>
+    <img src="kiz1.png">
+  </a>
+
+  <!-- KAGE (AYNI KALIYOR) -->
+  <h1 class="title">KAGE</h1>
+
+  <!-- ALT KIZ -->
+  <a href="https://discord.gg/SUNUCU2" target="_blank" class="discord-card">
+    <div class="discord-text">DISCORD</div>
+    <img src="kiz2.png">
+  </a>
+
+</div>
+
+  <div class="discord">discord: x5l4</div>
+
+  <img src="ak47.png" class="side left" alt="ak47">
+  <img src="ak47.png" class="side right" alt="ak47">
+
+  <audio id="bgMusic" autoplay loop>
+    <source src="infaz-remix.mp3" type="audio/mpeg">
+    Tarayıcın ses oynatmayı desteklemiyor.
+  </audio>
+
+  <script>
+    // Önceden eklenen müzik kontrol kodu (otomatik çalma için)
+    const music = document.getElementById('bgMusic');
+    music.volume = 0.5;
+
+    // Bazı tarayıcılar autoplay engellerse, sayfa yüklenince tekrar dene
+    window.addEventListener('load', () => {
+      music.play().catch(() => {
+        // Autoplay engellenirse sessiz başlat
+        music.muted = true;
+        music.play();
+        setTimeout(() => { music.muted = false; }, 1000);
+      });
+    });
+  </script> 
+  <audio id="bgMusic" loop>
+  <source src="infaz-remix.mp3" type="audio/mpeg">
+</audio>
+<script>
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.5;
+  let started = false;
+
+  function startMusic() {
+    if (started) return;
+    started = true;
+    music.muted = false;
+    music.play();
+  }
+</script> 
+<audio id="bgMusic" loop>
+  <source src="infaz-remix.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.5;
+  let started = false;
+
+  function startMusic() {
+    if (started) return;
+    started = true;
+    music.play();
+  }
+</script>
+<body onclick="startMusic()" onmousemove="startMusic()">
+</html>
+
